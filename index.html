@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biccas - Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #54BD95;
+            --dark: #191A15;
+            --text: #A6A6A6;
+            --light-bg: #F9F8FE;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+
+        }
+
+        .container {
+            max-width: 1200px;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            padding: 25px 0;
+        }
+
+        .navbar-brand {
+            font-family: Inter;
+            font-weight: 600;
+            font-style: Semi Bold;
+            font-size: 50px;
+            line-height: 30px;
+            letter-spacing: 0%;
+            color: var(--primary) !important;
+        }
+
+        .nav-link {
+            color: #A6A6A6 !important;
+            font-weight: 500;
+            margin: 0 12px;
+        }
+
+        .active {
+            color: #191A15 !important;
+        }
+
+        .btn-sign {
+            background: var(--primary);
+            color: white;
+            padding: 8px 22px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 80px 0 100px;
+        }
+
+        .hero h1 {
+            font-family: Inter;
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 80px;
+            line-height: 90px;
+            letter-spacing: 0%;
+
+        }
+
+        .hero p {
+            color: var(--dark);
+            font-family: Inter;
+            font-weight: 500;
+            font-style: Medium;
+            line-height: 30px;
+            letter-spacing: 0%;
+
+        }
+
+        .btn-main {
+            background: var(--primary);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        .demo {
+            border: 1px solid black;
+            padding: 5px 20px 5px 7px;
+            border-radius: 50%;
+        }
+
+        /* .btn-outline-custom{
+    border:1.5px solid var(--primary);
+    color:var(--primary);
+    padding:13px 26px;
+    border-radius:40px;
+    font-weight:600;
+    margin-left:15px;
+} */
+
+        .hero-img-wrapper {
+            /* background:linear-gradient(135deg,#54BD95,#3AA17E); */
+            border-radius: 25px;
+            padding: 0px;
+            position: relative;
+        }
+
+        .hero-img-wrapper img {
+            width: 100%;
+            border-radius: 20px;
+        }
+
+        /* LOGOS */
+        .logos {
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .logos h5 {
+            font-family: Inter;
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 40px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            text-align: center;
+            padding-bottom: 30px;
+        }
+
+        .logos img {
+            height: 28px;
+            width: 80%;
+
+        }
+
+        /* SUPPORT SECTION */
+        .support {
+            margin-top: 30px;
+            padding-top: 50px;
+            background: var(--light-bg);
+        }
+
+        .head-2 {
+            font-family: Inter;
+            font-weight: 600;
+            font-size: 50px;
+            line-height: 100%;
+            letter-spacing: 0%;
+
+        }
+
+        .dull-p {
+            color: var(--text);
+            margin-top: 20px;
+            max-width: 500px;
+            font-family: Inter;
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 30px;
+            letter-spacing: 0%;
+
+        }
+
+        .feature-box {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .icon-box {
+            width: 55px;
+            height: 55px;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-right: 20px;
+        }
+
+        .head-3 {
+            font-family: Inter;
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 28px;
+            line-height: 100%;
+            letter-spacing: 0%;
+
+        }
+
+        /* FEATURE */
+
+        .btn-feature {
+            background: var(--primary);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        /* PLANS */
+
+        .head-1 {
+            font-family: Inter;
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 50px;
+            line-height: 73px;
+            letter-spacing: 0%;
+            text-align: center;
+        }
+
+        .plan-p {
+            font-family: Inter;
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 18px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            text-align: center;
+            color: var(--text);
+        }
+
+        .btn-group {
+            background: var(--light-bg);
+            padding: 7px;
+            background-color: #FFFFFF;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+            font-weight: 500px !important;
+            margin-block: 20px;
+        }
+
+        .monthly-btn {
+            color: var(--dark);
+            border: none;
+            background-color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        .yearly-btn {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 7px;
+            padding-inline: 15px;
+            padding-block: 10px;
+            font-weight: 700;
+        }
+
+        .card {
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            border: none;
+        }
+
+        .card-title {
+            font-family: Inter;
+            font-weight: 600;
+            font-style: Semi Bold;
+            font-size: 30px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            text-align: center;
+            color: var(--dark);
+        }
+
+        .card-p {
+            font-family: Inter;
+            font-weight: 500;
+            font-style: Medium;
+            font-size: 18px;
+            color: var(--text);
+            line-height: 27px;
+            letter-spacing: 0%;
+            text-align: center;
+            padding-block: 10px;
+
+        }
+
+        .card-price {
+            font-family: Inter;
+            font-weight: 600;
+            font-style: Semi Bold;
+            font-size: 50px;
+            line-height: 30px;
+            letter-spacing: 0%;
+            color: var(--dark);
+
+        }
+
+        .list {
+            background-color: #F9FAFB;
+            margin-top: 35px;
+            border-radius: 10px;
+        }
+
+        li {
+            font-family: Inter;
+            font-weight: 500;
+            font-style: Medium;
+            font-size: 18px;
+            line-height: 30px;
+            letter-spacing: 0%;
+
+        }
+
+        .plan-btn1 {
+            color: var(--primary);
+            text-decoration: none;
+            background-color: #FFFFFF;
+            padding-inline: 50px;
+            padding-block: 15px;
+            border-radius: 10px;
+            margin-left: 50px;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .pro {
+            background-color: var(--primary);
+        }
+
+        .pro-t,
+        .pro-p,
+        .pro-price {
+            color: #FFFFFF;
+        }
+
+        .save-btn {
+            margin-top: 30px;
+            background-color: #85DAB9;
+            ;
+        }
+
+        .pro-list {
+            background-color: #FFFFFF;
+            margin-top: 35px;
+            border-radius: 10px;
+        }
+
+        .pro-btn {
+            color: #FFFFFF;
+            background-color: var(--primary);
+        }
+
+        .plans {
+            padding-bottom: 300px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background-color: #161C28;
+            ;
+            padding-top: 90px;
+            padding-bottom: 20px;
+            padding-inline: 80px;
+        }
+
+        .f-h1 {
+            color: #FFFFFF;
+            padding-top: 35px;
+            padding-bottom: 30px;
+        }
+
+        .ft-p {
+            font-family: Inter;
+            font-weight: 500;
+            font-style: Medium;
+            font-size: 18px;
+            line-height: 30px;
+            letter-spacing: 0%;
+            color: var(--text);
+
+        }
+
+        .ft-right {
+            background-color: #222938;
+            width: 45%;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            padding-top: 40px;
+            padding-bottom: 30px;
+            color: #FFFFFF;
+            gap: 10px;
+            border-radius: 10px;
+        }
+
+        .ft-r-h1 {
+            font-family: Inter;
+            font-weight: 500;
+            font-style: Medium;
+            font-size: 30px;
+            line-height: 100%;
+            letter-spacing: 0%;
+
+        }
+
+        .ft-btn {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .ft-btn2 {
+            border: 1px solid #FFFFFF;
+            padding: 15px 4px 15px 10px;
+            text-decoration: none;
+            border-radius: 40px;
+        }
+
+        .btn2-right {
+            background-color: var(--primary);
+            border-radius: 50%;
+            padding: 10px;
+            margin-left: 120px;
+            color: #FFFFFF;
+        }
+
+        .links {
+            color: #FFFFFF;
+        }
+
+        .links-h {
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">Biccas</a>
+
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Product</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
+                </ul>
+
+                <a href="#" class="me-4 text-decoration-none text-dark">Login</a>
+                <a href="#" class="btn btn-sign">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6">
+                    <h1>We're here to Increase your Productivity</h1>
+                    <p>Let's make your work more organized and easily <br>using the Task Dashboard with many of the
+                        latest <br>
+                        features.</p>
+
+                    <a href="#" class="btn btn-main">Try free trial</a>
+                    <a href="#" class="btn"><i class="fa-solid fa-play demo"></i> View Demo</a>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="hero-img-wrapper">
+                        <img src="./Group 138.png" alt="">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LOGOS -->
+    <section class="logos">
+        <div class="container">
+            <h5>More than 25,000 teams use Collabs</h5>
+            <div class="d-flex justify-content-center gap-5 flex-wrap">
+                <img src="./Logo.png" alt="not found">
+            </div>
+        </div>
+    </section>
+
+    <!-- SUPPORT -->
+    <section class="support">
+        <div class="container">
+            <div class="d-flex px-3 gap-3">
+
+                <div class="w-50">
+                    <h2 class="head-2">How we support our partner all over the world</h2>
+                    <p class="dull-p">SaaS becomes a common delivery model for many business applications including
+                        office software,
+                        messaging software and more.</p>
+                    <div class="d-flex gap-5">
+
+                        <!-- Rating 1 -->
+                        <div>
+                            <div class="text-warning fs-5">
+                                ★★★★★
+                            </div>
+                            <p class="mb-1 fw-semibold">4.9 / 5 rating</p>
+                            <small class="text-muted dull-p">databricks</small>
+                        </div>
+
+                        <!-- Rating 2 -->
+                        <div>
+                            <div class="text-warning fs-5">
+                                ★★★★☆
+                            </div>
+                            <p class="mb-1 fw-semibold">4.8 / 5 rating</p>
+                            <small class="text-muted dull-p">Chainalysis</small>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div>
+
+                    <div class="feature-box">
+                        <div class="icon-box">⚡</div>
+                        <div>
+                            <h5 class="head-3">Publishing</h5>
+                            <p class="dull-p">Plan, collaborate, and publishing your content <br> that drivees
+                                meaningful engagement and growth <br> for your brand.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-box">
+                        <div class="icon-box">📊</div>
+                        <div>
+                            <h5 class="head-3">Analytics</h5>
+                            <p class="dull-p">Analyze your performance and create gorgeous <br>reports.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-box">
+                        <div class="icon-box">🤝</div>
+                        <div>
+                            <h5 class="head-3">Engagement</h5>
+                            <p class="dull-p">Quickly navigate you and engage with your <br>audience.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features py-5 px-5">
+        <div class="container">
+            <!-- TOP ROW -->
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <h2 class="head-2">Our features <br>you can get</h2>
+                </div>
+
+                <div class="w-50">
+                    <p class="dull-p">
+                        We offer a variety of interesting features that can
+                        help to increase your productivity at work and manage
+                        your project easily.
+                    </p>
+                </div>
+
+                <div>
+                    <button class="btn btn-feature">Get started</button>
+                </div>
+            </div>
+
+            <!-- CARDS ROW -->
+
+            <div class="row g-4">
+
+                <!-- Card 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="h-100">
+                        <img src="./feature1.png" class="img-fluid mb-3 feature-img" alt="">
+                        <h5 class="fw-bold">Collaboration Teams</h5>
+                        <p class="text-muted">
+                            Here you can handle projects together
+                            with team virtually.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="h-100">
+                        <img src="./feature2.png" class="img-fluid mb-3 feature-img" alt="">
+                        <h5 class="fw-bold">Cloud Storage</h5>
+                        <p class="text-muted">
+                            No need to worry about storage because
+                            we provide storage up to 2 TB.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="h-100">
+                        <img src="./feature3.png" class="img-fluid mb-3 feature-img" alt="">
+                        <h5 class="fw-bold">Daily Analytics</h5>
+                        <p class="text-muted">
+                            We always provide useful information
+                            to make it easier for you every day.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANS -->
+
+    <section class="plans">
+        <div class="container">
+            <h1 class="head-1 pb-4">Choose Plan <br>That's Right For You</h1>
+            <p class="plan-p">Choose plan that works best for you, feel free to contact us</p>
+            <div class="d-flex justify-content-center billing-toggle">
+                <div class="btn-group" role="group">
+                    <button type="button" class="monthly-btn">Bil Monthly</button>
+                    <button type="button" class="yearly-btn">Bil Yearly</button>
+                </div>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <!-- Free Plan -->
+                <div class="col-md-4">
+                    <div class="card  p-4">
+                        <h5 class=" text-center card-title">Free</h5>
+                        <p class="card-p ">Have a go and test your <br>superpowers</p>
+                        <div class="card-price text-center">$0</div>
+
+
+                        <div class="list py-4">
+                            <ul class="list-unstyled ps-3 mb-4">
+                                <li class="py-2"><i class="fa-solid fa-circle-check"></i> 2 Users</li>
+                                <li class="py-2"><i class="fa-solid fa-circle-check"></i> 2 Files</li>
+                                <li class="py-2"><i class="fa-solid fa-circle-check"></i> Public Share & Comments</li>
+                                <li class="py-2"><i class="fa-solid fa-circle-check"></i> Chat Support</li>
+                                <li class="py-2"><i class="fa-solid fa-circle-check"></i> New income apps</li>
+                            </ul>
+                            <a href="#" class="plan-btn1">Signup for free</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="col-md-4">
+                    <div class="pro card p-4">
+                        <h5 class="card-title pro-t">Pro</h5>
+                        <p class="card-p pro-p">Experiment the power <br> of infinite possibilities</p>
+                        <div class="card-price pro-price text-center">$8</div>
+                        <small class="text-center"><button type="button mb-3 " class="yearly-btn save-btn">Save $50 a
+                                year</button></small>
+                        <div class="pro-list py-4">
+                            <ul class="list-unstyled ps-3 mb-4 ">
+                                <li class="py-2"><i class="fa-solid fa-circle-check"></i>4 Users</li>
+                                <li class="py-2"><i class="fa-solid fa-circle-check"></i> All apps</li>
+                                <li class="py-2"><i class="fa-solid fa-circle-check"></i>Unlimited editable exports</li>
+                                <li class="py-2"><i class="fa-solid fa-circle-check"></i> Folders and collaboration</li>
+                                <li class="py-2"><i class="fa-solid fa-circle-check"></i> All incoming apps</li>
+                            </ul>
+                            <a href="#" class="plan-btn1 pro-btn">Go to Pro</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Business Plan -->
+                <div class="col-md-4">
+                    <div class="card p-4">
+                        <h5 class="card-title text-center">Business</h5>
+                        <p class="card-p">Unveil new superpowers and join the Design League</p>
+                        <div class="card-price text-center">$16</div>
+
+                        <div class="list py-4">
+                            <ul class="list-unstyled ps-3 mb-4">
+                                <li class="py-2"><i class="fa-solid fa-circle-check"></i> All the features of Pro plan
+                                </li>
+                                <li class="py-2"><i class="fa-solid fa-circle-check"></i> Account Success Manager</li>
+                                <li class="py-2"><i class="fa-solid fa-circle-check"></i> Single Sign-On (SSO)</li>
+                                <li class="py-2"><i class="fa-solid fa-circle-check"></i> Co-conception program</li>
+                                <li class="py-2"><i class="fa-solid fa-circle-check"></i> Collaboration-Soon</li>
+                            </ul>
+                            <a href="#" class="plan-btn1">Go to Business</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <section class="footer">
+        <footer>
+            <div class="container">
+                <div>
+                    <div class="d-flex justify-content-between pb-5">
+                        <div class="ft-left">
+                            <h1 class="card-price f-h1">People are Saying <br><br>About DoWhith</h1>
+                            <p class="ft-p">Everything you need to accept to payment and grow <br> your money of manage
+                                anywhere on
+                                planet.</p>
+                            <img src="./Group 212.png" alt="">
+                            <p class="ft-p pt-4">I am very helped by this E-wallet application , my <br> days are very
+                                easy
+                                to use this application and its very <br>helpful in my life , even I can pay a short
+                                time 😍
+                            </p>
+                            <p class="ft-p py-3">_ Aria Zinanrio</p>
+                            <img class="me-3" src="./Ellipse 54.png" alt="image not found">
+                            <img class="me-3" src="./Ellipse 55.png" alt="image not found">
+                            <img class="me-3" src="./Ellipse 56.png" alt="image not found">
+                            <img class="me-3" src="./Ellipse 57.png" alt="image not found">
+                            <img class="me-3" src="./Group 215.png" alt="image not found">
+                        </div>
+                        <div class="ft-right">
+                            <img src="./Group.png" alt="image not found" width="15%" height="26%">
+                            <h1 class="ft-r-h1">Get Started</h1>
+                            <form action="">
+                                <label class="pb-2" for="">E-mail</label><br>
+                                <input class="w-100 p-3 rounded-2 border-0" type="text"
+                                    placeholder="Enter your email"><br><br>
+                                <label class="pb-2" for="">Message:</label><br>
+                                <textarea class="w-100 h-25 p-3 rounded-2 border-0 mb-2" name="" id=""
+                                    placeholder="What are you say?"></textarea>
+                                <button class="w-100 p-3 rounded-2 border-0 ft-btn">Request Demo</button><br>
+                                <p class="text-end ">or Start Free Trial</p>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <div class="pt-5">
+                            <a class="navbar-brand" href="#">Biccas</a>
+                            <p class="ft-p pt-3 pb-4">Get started to try our product</p>
+                            <a class="ft-p ft-btn2" href="#">Enter your email here <span class="btn2-right">→</span></a>
+                        </div>
+                        <div>
+                            <div class="row mt-5 links">
+                                <div class="col-md-3">
+                                    <h6 class="ft-p links-h">Support</h6>
+                                    <p class="ft-p">Help centre</p>
+                                    <p class="ft-p">Account information</p>
+                                    <p class="ft-p">About</p>
+                                    <p class="ft-p">Contact us</p>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <h6 class="ft-p links-h">Help and Solution</h6>
+                                    <p class="ft-p">Talk to support</p>
+                                    <p class="ft-p">Support docs</p>
+                                    <p class="ft-p">System status</p>
+                                    <p class="ft-p">Covid response</p>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <h6 class="ft-p links-h">Product</h6>
+                                    <p class="ft-p">Update</p>
+                                    <p class="ft-p">Security</p>
+                                    <p class="ft-p">Beta test</p>
+                                    <p class="ft-p">Pricing product</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="ft-p links-h">© 2022 Biccas Inc. Copyright and rights reserved</p>
+            </div>
+        </footer>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
